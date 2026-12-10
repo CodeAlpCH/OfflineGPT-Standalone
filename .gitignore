@@ -1,0 +1,6 @@
+# Never commit APKs, bundles, keystores, or credentials to this release repository.
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
