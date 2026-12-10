@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network Security Config:
+    Android's <domain-config> schema does not support CIDR IP ranges (e.g. 192.168.0.0/16,
+    10.0.0.0/8, 172.16.0.0/12) required for user-hosted local LAN AI servers such as Ollama,
+    LM Studio, and llama-server, or loopback SD backend communication on 127.0.0.1.
+
+    Enforcement of HTTPS-only for ALL public internet hosts and blocking of HTTP downgrade
+    redirects is applied centrally at the application transport layer in
+    com.offlinegpt.app.standalone.utils.NetworkTransportPolicy across all HTTP clients.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

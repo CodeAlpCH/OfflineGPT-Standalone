@@ -1,40 +1,58 @@
-# OfflineGPT (SA) – Standalone Edition
+# OfflineGPT Standalone
+
+**Max Offline. Max Efficiency.**  
+*Your AI. Your device. Your data.*
 
 ## [⬇ Download OfflineGPT (SA) – Latest Version](https://github.com/CodeAlpCH/OfflineGPT-Standalone/releases/latest)
 
-**Free. Independent. Privacy-first.**
+OfflineGPT Standalone is an independent, local-first Android AI application built to run directly on your device—with no Google Play Store requirement, no account, and no subscriptions.
 
-OfflineGPT Standalone is an independent Android AI application designed for local, on-device AI processing without requiring the Google Play Store.
+## Highlights
 
-## Features
-
-- Local AI language models
-- Local image generation with Snapdragon NPU support
-- Local speech recognition and text-to-speech
-- Offline OCR and document processing
-- Custom OpenAI-compatible API endpoints
-- Code Lab with integrated Python
-- Flexible model storage, including SD cards
-- No account required
-- No subscriptions
-- Free to use
+- **Local-first AI architecture** — Language models, image generation (including Snapdragon NPU support), speech recognition, text-to-speech, OCR, and document processing run directly on your device.
+- **Efficient memory & stability** — Refined resource management, improved background memory handling, and local on-device exit diagnostics.
+- **Full control over models & storage** — Store models in app-private storage by default, or use a custom folder or SD card when needed.
+- **Optional online capabilities** — User-initiated model downloads, optional web search, custom OpenAI-compatible API endpoints (including local LAN servers), and an optional manual GitHub update checker.
+- **Code Lab with integrated Python** — Run and test local Python scripts offline.
+- **Independent & free to use** — No account required, no subscriptions, and installable alongside the Google Play edition.
 
 ## Installation
 
 1. Open the download link above.
-2. Download the APK under **Assets**.
+2. Download the APK under **Assets** (`OfflineGPT-SA-v3.2.5.apk`).
 3. Install the APK on your Android device.
-4. Open OfflineGPT (SA) and enjoy.
+4. Open **OfflineGPT (SA)**.
 
 OfflineGPT (SA) can be installed alongside the original OfflineGPT app.
 
-## Privacy & Independence
+## Selective Source Transparency
 
-Local AI processing takes place directly on your device. Internet access is used for optional online features such as model downloads, web search and custom API endpoints.
+*Privacy you can inspect. Transparency you can verify.*
+
+OfflineGPT Standalone is **not** a fully open-source application. Instead, it publishes selected security- and privacy-relevant source files, verification tests, behavioral test procedures, and release integrity artifacts for independent review ([`transparency/`](transparency/README.md)).
+
+| **18** Source code files | **6** Verification test suites |
+|---|---|
+| Exact, unmodified release source files in [`transparency/source/`](transparency/source/) | Automated JVM & on-device Android tests in [`transparency/tests/`](transparency/tests/) |
+
+The program is built on three pillars:
+
+- **Source Transparency** — 18 selected original source files covering manifest permissions, storage handling, backup rules, transport policy, AndroidKeyStore secret encryption, token/search preferences, model download integrity, Zip Slip protection, manual update checking, memory trim handling, and local diagnostics. Published under an inspection-only license ([`LICENSE_TRANSPARENCY.md`](transparency/LICENSE_TRANSPARENCY.md)).
+- **Behavioral Transparency** — 6 publicly inspectable test suites ([`transparency/tests/`](transparency/tests/)), documented verification results, and reproducible ADB verification instructions for per-UID network, job, alarm, and permission checks ([`BEHAVIORAL_VERIFICATION.md`](transparency/BEHAVIORAL_VERIFICATION.md)).
+- **Release Integrity** — SHA-256 checksums ([`checksums/`](checksums/)), signing-certificate fingerprints, and `apksigner` / manifest inspection steps to verify official downloads before installation ([`RELEASE_INTEGRITY.md`](transparency/RELEASE_INTEGRITY.md)).
+
+## Permissions & `MANAGE_EXTERNAL_STORAGE`
+
+Normal operation of OfflineGPT Standalone does **not** require `MANAGE_EXTERNAL_STORAGE` (All Files Access). By default, all chats, settings, and downloaded models remain inside Android's app-private storage.
+
+`MANAGE_EXTERNAL_STORAGE` is strictly **optional** and is only requested if you choose to store AI models in a **custom external folder or on an SD card**. On-device inference engines (`llama.cpp`, LiteRT-LM, MNN, Whisper, ONNX Runtime, Stable Diffusion) load multi-gigabyte model files via direct POSIX paths (`fopen` / `mmap`), which Android's Storage Access Framework cannot provide without duplicating entire models into app-private storage. You can revoke this permission at any time in Android system settings.
+
+- Full permission breakdown (including all uses of `INTERNET`): [`transparency/PERMISSIONS.md`](transparency/PERMISSIONS.md)
+- Inspectable storage implementation: [`ExternalStorageAccess.kt`](transparency/source/app/src/main/java/com/offlinegpt/app/standalone/utils/ExternalStorageAccess.kt) · [`ModelStorageManager.kt`](transparency/source/app/src/main/java/com/offlinegpt/app/standalone/utils/ModelStorageManager.kt)
 
 ## Download Verification (Optional)
 
-SHA-256 checksums are available in the [checksums](https://github.com/CodeAlpCH/OfflineGPT-Standalone/tree/main/checksums) directory.
+SHA-256 checksums for official releases are published in [`checksums/`](checksums/). Step-by-step checksum, signing-certificate, and manifest verification instructions are available in [`transparency/RELEASE_INTEGRITY.md`](transparency/RELEASE_INTEGRITY.md).
 
 ## Support Development
 
@@ -46,4 +64,4 @@ OfflineGPT (SA) is free to use. If you enjoy the app and would like to support i
 
 Developed by **CodeAlp**.
 
-This repository provides official APK releases. The application source code is not publicly available.
+This repository provides official APK releases and selected security- and privacy-relevant source files for independent inspection. The full application source code is not publicly available.
