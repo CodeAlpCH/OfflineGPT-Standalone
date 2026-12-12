@@ -8,7 +8,6 @@
 ## Screenshots
 
 <p align="center">
-  <img width="220" alt="01 - Your AI, Your Setup" src="https://github.com/user-attachments/assets/2a8c7d66-693b-4448-b314-3ad218d83fd5" />
   <img width="220" alt="02 - Stay Organized" src="https://github.com/user-attachments/assets/73d6df52-43d6-492f-af32-d53864e38056" />
   <img width="220" alt="03 - Run AI on Device" src="https://github.com/user-attachments/assets/e4a3407c-8c8a-4d86-8ba4-d28019f44137" />
   <img width="220" alt="04 - Generate Images Locally" src="https://github.com/user-attachments/assets/a0702f41-6a3d-48ef-a017-7494d3fd6ccb" />
