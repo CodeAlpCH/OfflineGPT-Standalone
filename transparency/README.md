@@ -12,7 +12,7 @@ This transparency program rests on three pillars:
 
 ## 1. Published Source Files (`transparency/source/`)
 
-Every file under [`source/`](source/) matches the corresponding file in the release codebase byte-for-byte. No simplified or public-only substitute implementations are used.
+The files under [`source/`](source/) are the unmodified inspection snapshot published with `v3.2.5`. No simplified or public-only substitute implementations are used. This snapshot is not refreshed for `v3.2.6`, because the full application source remains local. Independent verification of the published `v3.2.6` APK uses the compiled manifest, signing certificate, and SHA-256 checksum.
 
 | Area | File | Purpose |
 |---|---|---|
@@ -61,4 +61,4 @@ Transparency is only credible when its boundaries are stated clearly:
 - **Not full open source / not reproducible builds:** Because the full application source code and build pipeline are not public, publishing selected source files alone does not cryptographically prove that a distributed APK was compiled exclusively from those files. Independent runtime inspection of the published Release APK (network monitoring per UID, manifest inspection via `apkanalyzer` / `aapt2`, and signing-certificate verification) remains essential.
 - **Prebuilt native libraries and bundled runtimes:** OfflineGPT Standalone ships prebuilt native components for local inference and tools (including llama.cpp, LiteRT-LM, MNN, Whisper, Supertonic ONNX, prebuilt `libstable_diffusion_core.so`, and Chaquopy Python packages). Prebuilt binaries carry their own upstream vulnerability surface and are updated on a best-effort basis.
 - **Local-only storage model:** Chats and local workspace files rely on Android's application sandbox and File-Based Encryption (FBE) rather than an additional app-level passphrase. API keys and gateway tokens are additionally encrypted via `AndroidKeyStore` (`DeviceSecretCipher.kt`).
-- **Verification status:** Static checks (signature, 16 KB alignment, compiled manifest) and a 30-second steady-state per-UID background/foreground soak (`0 B` network delta, `0` jobs, `0` alarms, `0` crashes) were completed on the final signed `v3.2.5` Release APK (`63d0ed89...`), alongside earlier `v3.2.4`→`v3.2.5` in-place upgrade testing and automated on-device `qaDebug` tests. Remaining interactive end-to-end checks are explicitly tracked as pending in [`BEHAVIORAL_VERIFICATION.md`](BEHAVIORAL_VERIFICATION.md).
+- **Verification status:** Static checks (package name, version, signature, 16 KB alignment, compiled manifest, SHA-256) were completed on the final signed `v3.2.6` Release APK (`06576847...`). The last published dynamic soak remains the `v3.2.5` measurement recorded in [`BEHAVIORAL_VERIFICATION.md`](BEHAVIORAL_VERIFICATION.md). Remaining interactive end-to-end checks are explicitly tracked as pending in that document.

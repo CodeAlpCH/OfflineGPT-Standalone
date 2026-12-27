@@ -21,14 +21,14 @@ OfflineGPT Standalone is an independent, local-first Android AI application buil
 - **Local-first AI architecture** — Language models, image generation (including Snapdragon NPU support), speech recognition, text-to-speech, OCR, and document processing run directly on your device.
 - **Efficient memory & stability** — Refined resource management, improved background memory handling, and local on-device exit diagnostics.
 - **Full control over models & storage** — Store models in app-private storage by default, or use a custom folder or SD card when needed.
-- **Optional online capabilities** — User-initiated model downloads, optional web search, custom OpenAI-compatible API endpoints (including local LAN servers), and an optional manual GitHub update checker.
+- **Optional online capabilities** — User-initiated model downloads, optional web search (DuckDuckGo Lite, Brave, Tavily, or AnySearch), custom OpenAI-compatible API endpoints (including local LAN servers), and an optional manual GitHub update checker.
 - **Code Lab with integrated Python** — Run and test local Python scripts offline.
 - **Independent & free to use** — No account required, no subscriptions, and installable alongside the Google Play edition.
 
 ## Installation
 
 1. Open the download link above.
-2. Download the APK under **Assets** (`OfflineGPT-SA-v3.2.5.apk`).
+2. Download the APK under **Assets** (`OfflineGPT-SA-v3.2.6.apk`).
 3. Install the APK on your Android device.
 4. Open **OfflineGPT (SA)**.
 

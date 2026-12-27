@@ -23,7 +23,7 @@ Android grants `INTERNET` at install time. OfflineGPT Standalone does **not** us
 All intended network uses are explicitly user-initiated:
 
 1. **Model downloads:** Downloading user-selected LLM, image-generation, Whisper, or Supertonic TTS model files (primarily from Hugging Face over validated HTTPS with streaming SHA-256 verification where available).
-2. **Optional web search:** Sending queries to the user-selected search backend (DuckDuckGo Lite, or BYOK Brave / Tavily) only when web search is enabled for a prompt.
+2. **Optional web search:** Sending queries to the user-selected search backend (DuckDuckGo Lite, or BYOK Brave / Tavily / AnySearch) only when web search is enabled for a prompt.
 3. **Optional custom API endpoints:** Connecting to user-configured OpenAI-compatible servers (remote HTTPS endpoints or local LAN servers such as Ollama / LM Studio on loopback / RFC-1918 / `.local` addresses).
 4. **Optional link previews on online answers:** Fetching page metadata only for online-generated answers (disabled for purely local offline answers).
 5. **Manual GitHub update check:** Querying the public GitHub Releases API (`https://api.github.com/repos/CodeAlpCH/OfflineGPT-Standalone/releases/latest`) exclusively when the user taps **Check for Updates** in the app menu.
@@ -40,7 +40,7 @@ Transport enforcement is centralized in [`NetworkTransportPolicy.kt`](source/app
 | `RECORD_AUDIO` | Requested only when using local Whisper voice input. Audio is transcribed locally on-device. |
 | `CAMERA` | Requested only when taking a photo for local vision/OCR input. |
 | `POST_NOTIFICATIONS` | Optional runtime permission (Android 13+) for progress notifications during long-running model downloads or active generation. |
-| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_DATA_SYNC` | Keeps user-initiated model downloads, active Stable Diffusion image generation, or active API generation alive while switching apps. Not used for background polling. |
+| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_DATA_SYNC` / `FOREGROUND_SERVICE_SPECIAL_USE` | Keeps user-initiated model downloads, active Stable Diffusion image generation, active API generation, or active local on-device generation alive while switching apps. Not used for background polling. |
 | `WAKE_LOCK` | Prevents the CPU from sleeping mid-download or mid-generation while a user-initiated task is running. |
 | `ACCESS_NETWORK_STATE` | Merged transitively by AndroidX runtime libraries to read local connectivity state (does not transmit data). |
 | `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion="29"`) | Legacy storage compatibility on Android 10 and older only; not requested on Android 11+. |
