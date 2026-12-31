@@ -28,7 +28,7 @@ OfflineGPT Standalone is an independent, local-first Android AI application buil
 ## Installation
 
 1. Open the download link above.
-2. Download the APK under **Assets** (`OfflineGPT-SA-v3.2.6.apk`).
+2. Download the APK under **Assets** (`OfflineGPT-SA-v3.2.7.apk`).
 3. Install the APK on your Android device.
 4. Open **OfflineGPT (SA)**.
 
@@ -46,7 +46,7 @@ OfflineGPT Standalone is **not** a fully open-source application. Instead, it pu
 
 The program is built on three pillars:
 
-- **Source Transparency** — 18 selected original source files from the `v3.2.5` inspection snapshot, covering manifest permissions, storage handling, backup rules, transport policy, AndroidKeyStore secret encryption, token/search preferences, model download integrity, Zip Slip protection, manual update checking, memory trim handling, and local diagnostics. Published under an inspection-only license ([`LICENSE_TRANSPARENCY.md`](transparency/LICENSE_TRANSPARENCY.md)). The snapshot is not refreshed for `v3.2.6`; verify the published APK with the compiled manifest, signature, and checksum.
+- **Source Transparency** — 18 selected original source files from the `v3.2.5` inspection snapshot, covering manifest permissions, storage handling, backup rules, transport policy, AndroidKeyStore secret encryption, token/search preferences, model download integrity, Zip Slip protection, manual update checking, memory trim handling, and local diagnostics. Published under an inspection-only license ([`LICENSE_TRANSPARENCY.md`](transparency/LICENSE_TRANSPARENCY.md)). The snapshot is not refreshed for `v3.2.7`; verify the published APK with the compiled manifest, signature, and checksum.
 - **Behavioral Transparency** — 6 publicly inspectable test suites ([`transparency/tests/`](transparency/tests/)), documented verification results, and reproducible ADB verification instructions for per-UID network, job, alarm, and permission checks ([`BEHAVIORAL_VERIFICATION.md`](transparency/BEHAVIORAL_VERIFICATION.md)).
 - **Release Integrity** — SHA-256 checksums ([`checksums/`](checksums/)), signing-certificate fingerprints, and `apksigner` / manifest inspection steps to verify official downloads before installation ([`RELEASE_INTEGRITY.md`](transparency/RELEASE_INTEGRITY.md)).
 
